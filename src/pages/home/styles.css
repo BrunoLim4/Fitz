@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* ===========================
+   VARIÁVEIS GLOBAIS
+=========================== */
+:root {
+  --primary-color: #00947C; /* Verde Fitz */
+  --bg-color: #ffffff;
+  --text-dark: #000000;
+  --text-white: #ffffff;
+  --pill-bg: #00C4A7; /* Verde claro dos dias */
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Urbanist", sans-serif;
+}
+
+/* ===========================
+   CONTAINER PRINCIPAL
+=========================== */
+.home-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  padding: 20px;
+  padding-bottom: 80px; /* Espaço extra no final */
+}
+
+/* ===========================
+   HEADER
+=========================== */
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.home-logo {
+  width: 80px; /* Ajuste conforme sua imagem */
+  height: auto;
+  /* Aplique o filtro se sua logo for branca e o fundo branco, 
+     mas a logo original parece ser verde */
+}
+
+/* Hambúrguer Menu (CSS Puro) */
+.home-menu-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.home-menu-icon .bar {
+  width: 28px;
+  height: 3px;
+  background-color: var(--primary-color);
+  border-radius: 2px;
+}
+
+/* ===========================
+   TÍTULOS E TEXTOS
+=========================== */
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 4px;
+  color: var(--text-dark);
+}
+
+.section-subtitle {
+  font-size: 0.9rem;
+  color: #666;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.home-section {
+  margin-bottom: 40px;
+}
+
+/* ===========================
+   SELETOR DE DIAS
+=========================== */
+.day-selector {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap; /* Garante que não quebre em telas muito pequenas */
+}
+
+.day-pill {
+  background-color: var(--pill-bg);
+  color: var(--text-white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* Estado Ativo (Fundo branco, borda fina) */
+.day-pill.active {
+  background-color: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* ===========================
+   SEÇÃO DIETA
+=========================== */
+.meal-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+  padding-bottom: 10px; /* Espaço para scrollbar se houver */
+  margin-bottom: 20px;
+  
+  /* Esconder scrollbar */
+  scrollbar-width: none; 
+  -ms-overflow-style: none;
+}
+.meal-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.meal-card {
+  min-width: 140px;
+  height: 180px;
+  background-color: var(--primary-color);
+  border-radius: 16px;
+  display: flex;
+  align-items: flex-end; /* Texto no fundo */
+  justify-content: center;
+  padding: 20px;
+  color: var(--text-white);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  
+  /* Gradiente sutil se quiser igualar a imagem */
+  background: linear-gradient(180deg, #00947C 0%, #007A66 100%);
+}
+
+.meal-title {
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.recipe-btn {
+  display: block;
+  margin: 0 auto;
+  background-color: #00DDB3; /* Tom mais claro de ciano/verde */
+  color: var(--text-white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 221, 179, 0.3);
+}
+
+/* ===========================
+   SEÇÃO TREINO (GRID)
+=========================== */
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 colunas */
+  gap: 15px;
+  width: 100%;
+}
+
+.exercise-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.exercise-card {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Mantém quadrado */
+  background-color: var(--primary-color);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+.exercise-name {
+  font-size: 0.75rem;
+  text-align: center;
+  color: #333;
+  line-height: 1.1;
+}
+
+/* ===========================
+   SEÇÃO CORRIDA (MAPA)
+=========================== */
+.map-section {
+  text-align: center;
+}
+
+.map-container {
+  position: relative;
+  width: 100%;
+  max-width: 320px; /* Limita largura do mapa */
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.map-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  min-height: 250px;
+}
+
+.record-wrapper {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.record-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.record-inner {
+  width: 24px;
+  height: 24px;
+  background-color: #FF3B30; /* Vermelho Gravar */
+  border-radius: 50%;
+  border: 2px solid #ffcccc; /* Borda interna suave */
+}
+
+.record-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #000;
+}

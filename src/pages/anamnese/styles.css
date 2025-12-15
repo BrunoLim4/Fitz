@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Reset global */
+* {
+  font-family: "Urbanist", sans-serif;
+  box-sizing: border-box;
+}
+
+/* ============================= */
+/* VARIÁVEIS                     */
+/* ============================= */
+:root {
+  --color-primary: #00947C;
+  --color-primary-dark: #007a6f;
+  --color-text-dark: #005c4b; /* Texto Verde Escuro */
+  --color-text-muted: #5c8a82;
+  --color-border: #40C3AE;
+  
+  /* AJUSTE: Fundo do Card agora é BRANCO PURO */
+  --color-bg-wrapper: #ffffff; 
+  
+  /* AJUSTE: Fundo da Página levemente cinza para destacar o card branco */
+  --color-page-bg: #f9fafb; 
+}
+
+/* ============================= */
+/* ESTRUTURA DA PÁGINA           */
+/* ============================= */
+
+.anamnese-page {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--color-page-bg);
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px;
+}
+
+.anamnese-wrapper {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--color-bg-wrapper);
+  border-radius: 20px;
+  padding: 28px 22px 32px;
+  
+  /* Sombra mais marcada para separar o branco do branco */
+  box-shadow: 0 10px 40px rgba(0, 92, 75, 0.08);
+  
+  animation: fadeUp 0.4s ease;
+}
+
+/* ============================= */
+/* LOGOS (Imagens)               */
+/* ============================= */
+
+.anamnese-header {
+  display: flex;
+  justify-content: space-between; /* Joga um pra cada ponta */
+  align-items: center;            /* Alinha verticalmente no centro */
+  padding-bottom: 20px;
+ 
+}
+
+/* Logo Superior (FITZ) - Esquerda */
+.anamnese-logo-img {
+  width: 100px;
+  height: auto;
+  display: block;
+}
+
+/* Título Principal - Direita */
+.anamnese-heading {
+  font-size: 0.75rem; /* Um pouco menor para caber bem */
+  font-weight: 700;
+  text-align: right; /* Garante alinhamento à direita */
+  color: var(--color-text-dark);
+  margin-top: 40px;
+  letter-spacing: 1px;
+}
+
+/* Logo Inferior (FLXCHE) */
+.anamnese-footer {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.anamnese-footer-img {
+  width: 70px;
+  height: auto;
+  opacity: 0.8;
+  filter: brightness(0) saturate(100%) invert(19%) sepia(55%) saturate(2345%) hue-rotate(158deg) brightness(94%) contrast(101%);
+}
+
+/* ============================= */
+/* TÍTULO PRINCIPAL              */
+/* ============================= */
+
+.anamnese-heading {
+  font-size: 1.8rem;
+  font-weight: 900;
+  text-align: center;
+  color: var(--color-text-dark);
+  margin-bottom: 32px;
+  letter-spacing: 1px;
+}
+
+/* ============================= */
+/* SEÇÕES                        */
+/* ============================= */
+
+.anamnese-section {
+  margin-bottom: 30px;
+}
+
+.anamnese-section-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(64, 195, 174, 0.3);
+  padding-bottom: 5px;
+}
+
+/* ============================= */
+/* INPUTS                        */
+/* ============================= */
+
+.anamnese-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.anamnese-input {
+  flex: 1;
+  padding: 14px 15px;
+  border-radius: 12px;
+  outline: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+
+  background: #ffffff; /* Fundo branco explícito */
+  border: 2px solid var(--color-border);
+  color: var(--color-text-dark);
+}
+
+.anamnese-input::placeholder {
+  color: var(--color-primary);
+  opacity: 0.7;
+}
+
+/* Hover e Focus: Fundo Verde, Texto Branco */
+.anamnese-input:focus,
+.anamnese-input:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 148, 124, 0.2);
+}
+
+.anamnese-input:focus::placeholder,
+.anamnese-input:hover::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Ajuste para input date */
+.anamnese-input[type="date"] {
+  color: var(--color-primary);
+}
+.anamnese-input[type="date"]:hover,
+.anamnese-input[type="date"]:focus {
+  color: #ffffff;
+}
+
+/* ============================= */
+/* PERGUNTAS & RADIOS            */
+/* ============================= */
+
+.anamnese-question {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 18px 0 10px;
+  color: var(--color-text-dark);
+}
+
+.anamnese-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.anamnese-radio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--color-text-dark);
+  font-weight: 500;
+}
+
+.anamnese-radio input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.anamnese-radio input:checked {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+}
+
+/* ============================= */
+/* DIAS DE TREINO                */
+/* ============================= */
+
+.anamnese-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.anamnese-day input {
+  display: none;
+}
+
+.anamnese-day span {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.anamnese-day input:checked + span {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 10px rgba(0, 148, 124, 0.3);
+}
+
+/* ============================= */
+/* BOTÃO FINAL (Ajustado)        */
+/* ============================= */
+
+.anamnese-submit {
+  width: 100%;
+  margin-top: 28px;
+  padding: 18px;
+  border-radius: 16px;
+  border: none;
+  
+  /* Como o fundo é branco, o botão precisa ser VERDE para destacar */
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  
+  color: #ffffff; /* Texto Branco */
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  
+  box-shadow: 0 8px 20px rgba(0, 148, 124, 0.3);
+  transition: all 0.25s ease;
+}
+
+.anamnese-submit:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 12px 25px rgba(0, 148, 124, 0.4);
+}
+
+.anamnese-submit:active {
+  transform: scale(0.96);
+}
+
+/* Animações */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

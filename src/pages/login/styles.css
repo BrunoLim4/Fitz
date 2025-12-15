@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* =========================
+   RESET & FONTE GLOBAL
+========================= */
+* {
+  box-sizing: border-box;
+  font-family: "Urbanist", sans-serif;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0fd3a6, #0aa37f);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* =========================
+   CARD / BOX (VIDRO)
+========================= */
+.login-box {
+  width: 100%;
+  max-width: 380px;
+  padding: 36px 26px;
+  text-align: center;
+  color: #fff;
+
+  background: #ffffff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-radius: 24px;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+
+  animation: fadeUp 0.6s ease;
+}
+
+/* Animação de entrada */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   LOGOS
+========================= */
+
+/* Logo Principal (FITZ) */
+.login-logo-img {
+  width: 100px; /* Tamanho ajustado para equilíbrio */
+  height: auto;
+  margin: 30px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+
+}
+
+/* =========================
+   INPUTS
+========================= */
+.login-input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  border: none;
+  outline: none;
+  color: #00947C;
+  border: #40C3AE 2px solid;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.login-input::placeholder {
+  color: #00947C; /* Cor inicial (verde escuro) */
+  opacity: 1; /* Garante visibilidade total no Firefox */
+  transition: color 0.3s ease; /* Faz a cor mudar suavemente */
+}
+
+/* O Placeholder fica BRANCO quando passa o mouse no Input */
+.login-input:hover::placeholder {
+  color: #ffffff;
+}
+
+/* Opcional: Quando clica (foco), você pode querer outra cor ou manter branco */
+.login-input:focus::placeholder {
+  color: #ffffff;
+  opacity: 0.7; /* Fica levemente transparente ao digitar */
+}
+.login-input:focus {
+  background: #00947C;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+/* =========================
+   ESQUECI SENHA
+========================= */
+.login-forgot {
+  color: #000;
+  font-size: 12px;
+  text-align: right;
+  margin-bottom: 18px;
+  opacity: 0.9;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.login-forgot:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* =========================
+   BOTÃO ENTRAR COM DEGRADÊ ANIMADO
+========================= */
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  border-radius: 16px;
+  border: none;
+
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  background: linear-gradient(
+    90deg,
+    #00947C, /* Cor original */
+    #01CFAF, /* Cor mais clara (o "brilho") */
+    #00947C  /* Cor original novamente (para fechar o loop) */
+  );
+
+  /* 2. Fazemos o fundo ser 200% da largura do botão */
+  background-size: 200% auto;
+
+  /* 3. Aplicamos a animação contínua */
+  animation: gradientMove 3s linear infinite;
+
+  /* Transição suave para o hover */
+  transition: all 0.3s ease;
+}
+
+/* Hover simples: apenas levanta um pouco */
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Active: clique suave */
+.login-btn:active {
+  transform: scale(0.98);
+}
+
+/* Definição da Animação do Degradê */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    /* Move o fundo para a direita até repetir o padrão */
+    background-position: 200% center;
+  }
+}
+
+/* =========================
+   BOTÕES SOCIAIS
+========================= */
+.login-social {
+  width: 100%;
+  padding: 13px;
+  border-radius: 16px;
+  border: none;
+  
+  font-size: 14px;
+  font-weight: 600;
+  
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  /* Flexbox para alinhar ícone e texto */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Ícones dentro dos botões (Google/Apple) */
+.social-icon {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+/* =========================
+   BOTÃO GOOGLE COM BORDA ANIMADA
+========================= */
+.login-google {
+  /* MANTENHA AS PROPRIEDADES DE LAYOUT */
+  width: 100%;
+  padding: 13px;
+  border-radius: 16px;
+  border: none; /* Removemos a borda padrão */
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #000;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  /* --- O TRUQUE DA ANIMAÇÃO --- */
+  position: relative; /* Necessário para posicionar os pseudo-elementos */
+  overflow: hidden;   /* Garante que a animação respeite o border-radius */
+  background: transparent; /* O fundo branco agora será feito pelo ::after */
+  z-index: 0; /* Cria um contexto de empilhamento */
+}
+
+/* 1. O FUNDO GIGANTE QUE GIRA (AS CORES) */
+.login-google::before {
+  content: '';
+  position: absolute;
+  z-index: -2; /* Fica bem atrás de tudo */
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%; /* Sintaxe moderna para centralizar */
+  width: 300%; 
+  height: 300%;
+  background: conic-gradient(
+    #4285F4, /* Azul */
+    #34A853, /* Verde */
+    #FBBC05, /* Amarelo */
+    #EA4335, /* Vermelho */
+    #4285F4  /* Repete o Azul no final para o loop ficar suave */
+  );
+  animation: spinBorder 8s linear infinite;
+}
+
+.login-google::after {
+  content: '';
+  position: absolute;
+  z-index: -1; /* Fica entre o conteúdo e o fundo que gira */
+  inset: 2px; 
+  background: #fff; /* A cor real do fundo do botão */
+  border-radius: 13px; /* (16px do pai - 3px do inset) */
+}
+.login-google img,
+.login-google span,
+.login-google > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Efeito Hover simples */
+.login-google:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+/* DEFINIÇÃO DA ANIMAÇÃO */
+@keyframes spinBorder {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* =========================
+   BOTÃO APPLE (DEGRADÊ ANIMADO)
+========================= */
+.login-apple {
+  /* Layout Base */
+  width: 100%;
+  padding: 13px;
+  border-radius: 16px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #fff;
+  
+  /* --- O DEGRADÊ PRETO E BRANCO --- */
+  background: linear-gradient(
+    90deg,
+    #000000,  /* Preto Puro */
+    #555555,  /* Cinza/Branco (o brilho) */
+    #000000   /* Preto Puro */
+  );
+  
+  /* Tamanho estendido para permitir o movimento */
+  background-size: 200% auto;
+  
+  /* Animação contínua (usa o mesmo keyframe do botão de login) */
+  animation: gradientMove 3s linear infinite;
+
+  transition: all 0.3s ease;
+}
+
+/* Removemos os pseudo-elementos antigos da borda giratória */
+.login-apple::before,
+.login-apple::after {
+  display: none;
+}
+
+/* Hover simples */
+.login-apple:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Active */
+.login-apple:active {
+  transform: scale(0.98);
+}
+
+/* Garante que a maçã fique branca */
+.login-apple .social-icon {
+  filter: invert(1);
+}
+
+/* =========================
+   TEXTO INFERIOR
+========================= */
+.login-footer-text {
+    color: #000;
+  font-size: 13px;
+  margin-top: 18px;
+  opacity: 0.95;
+}
+
+.login-footer-text span {
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* =========================
+   RODAPÉ (LOGO FLXCHE)
+========================= */
+.login-footer {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-footer-img {
+  width: 80px;      
+  height: auto;
+  opacity: 0.75;    
+  filter: brightness(0) invert(0);
+}
